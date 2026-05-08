@@ -1,0 +1,333 @@
+/* ===== Hover Glow Effect ===== */
+/* Using box-shadow on navbar element with opacity animation on pseudo-element overlay */
+.navbar {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  background: rgba(0, 209, 178, 0.78);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 0 0 16px 16px;
+  z-index: 1000;
+  box-shadow: 
+    0 4px 16px rgba(0, 0, 0, 0.1),
+    0 2px 8px rgba(0, 0, 0, 0.06),
+    0 8px 24px rgba(0, 0, 0, 0.08);
+  -webkit-transition: box-shadow 0.3s ease;
+  transition: box-shadow 0.3s ease;
+  overflow: hidden;
+  position: relative;
+}
+
+.navbar:hover {
+  box-shadow: 
+    0 4px 16px rgba(0, 0, 0, 0.1),
+    0 2px 8px rgba(0, 0, 0, 0.06),
+    0 8px 24px rgba(0, 0, 0, 0.08),
+    0 0 20px rgba(0, 209, 178, 0.42),
+    0 0 40px rgba(0, 209, 178, 0.22);
+}
+
+/* ===== Shimmer Effect ===== */
+.navbar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.3) 50%,
+    transparent 100%
+  );
+  opacity: 0;
+  -webkit-transition: opacity 0.3s ease;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+@-webkit-keyframes shimmer {
+  0% {
+    -webkit-transform: translateX(0);
+    transform: translateX(0);
+  }
+  100% {
+    -webkit-transform: translateX(200%);
+    transform: translateX(200%);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    -webkit-transform: translateX(0);
+    transform: translateX(0);
+  }
+  100% {
+    -webkit-transform: translateX(200%);
+    transform: translateX(200%);
+  }
+}
+
+.navbar:hover::before {
+  opacity: 1;
+  -webkit-animation: shimmer 2s ease-in-out infinite;
+  animation: shimmer 2s ease-in-out infinite;
+}
+
+/* ===== Hover Glow Effect ===== */
+.navbar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 0 0 16px 16px;
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity, transform;
+  -webkit-transition: opacity 0.3s ease;
+  transition: opacity 0.3s ease;
+}
+
+@-webkit-keyframes borderPulse {
+  0% {
+    opacity: 0.3;
+    -webkit-transform: scale(1);
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    -webkit-transform: scale(1.005);
+    transform: scale(1.005);
+  }
+  100% {
+    opacity: 0.3;
+    -webkit-transform: scale(1);
+    transform: scale(1);
+  }
+}
+
+@keyframes borderPulse {
+  0% {
+    opacity: 0.3;
+    -webkit-transform: scale(1);
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    -webkit-transform: scale(1.005);
+    transform: scale(1.005);
+  }
+  100% {
+    opacity: 0.3;
+    -webkit-transform: scale(1);
+    transform: scale(1);
+  }
+}
+
+.navbar:hover::after {
+  opacity: 1;
+  -webkit-animation: borderPulse 2s ease-in-out infinite;
+  animation: borderPulse 2s ease-in-out infinite;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.hamburgerButton {
+  display: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(15, 23, 42, 0.28);
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 5px;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.hamburgerLine {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: #ffffff;
+  border-radius: 999px;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.hamburgerButtonOpen {
+  background: rgba(15, 23, 42, 0.5);
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+.hamburgerButtonOpen .hamburgerLine:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.hamburgerButtonOpen .hamburgerLine:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburgerButtonOpen .hamburgerLine:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+.navLinks {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.navLink {
+  color: #e6fffb;
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 600;
+  padding: 0.4rem 0.7rem;
+  border-radius: 999px;
+}
+
+.navLink:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.logoIcon {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.logoText {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: white;
+  letter-spacing: -0.01em;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+.mobileMenu {
+  display: none;
+  opacity: 0;
+  transform: translateY(-8px);
+  max-height: 0;
+  overflow: hidden;
+  pointer-events: none;
+  transition: opacity 0.28s ease, transform 0.28s ease, max-height 0.3s ease;
+}
+
+.mobileMenuOpen {
+  opacity: 1;
+  transform: translateY(0);
+  max-height: 280px;
+  pointer-events: auto;
+}
+
+/* ===== Fallback for unsupported browsers ===== */
+@supports not ((-webkit-backdrop-filter: blur()) or (backdrop-filter: blur())) {
+  .navbar {
+    background: #4ABDAC;
+  }
+}
+
+/* Respect user's motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .navbar::before,
+  .navbar::after {
+    -webkit-animation: none !important;
+    animation: none !important;
+  }
+  
+  .navbar:hover {
+    -webkit-animation: none !important;
+    animation: none !important;
+  }
+  
+  .navbar::before,
+  .navbar::after {
+    -webkit-transition: none;
+    transition: none;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .container {
+    padding: 0.875rem 1rem;
+  }
+  
+  .logoText {
+    font-size: 1.125rem;
+  }
+  
+  .logoIcon {
+    font-size: 1.375rem;
+  }
+
+  .actions {
+    gap: 0.6rem;
+  }
+
+  .navLinks {
+    display: none;
+  }
+
+  .hamburgerButton {
+    display: inline-flex;
+  }
+
+  .mobileMenu {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 0.5rem 1rem 1rem;
+    border-top: 1px solid rgba(148, 163, 184, 0.28);
+    background: rgba(11, 18, 40, 0.82);
+  }
+
+  .mobileMenuLink {
+    color: #e6fffb;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 0.65rem 0.75rem;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.06);
+    transition: background-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .mobileMenuLink:hover {
+    background: rgba(255, 255, 255, 0.14);
+    transform: translateX(3px);
+  }
+}
+
+@media (max-width: 480px) {
+  .logoText {
+    font-size: 1rem;
+  }
+}

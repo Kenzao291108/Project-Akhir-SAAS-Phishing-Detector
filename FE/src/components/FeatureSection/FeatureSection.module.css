@@ -1,0 +1,125 @@
+.featureSection {
+  padding: 4.5rem 1rem 5rem;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 100%, rgba(0, 209, 178, 0.12) 0%, transparent 55%),
+    linear-gradient(180deg, #0f172a 0%, #111b34 40%, #0f172a 100%);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.sectionHeader {
+  text-align: center;
+  max-width: 36rem;
+  margin: 0 auto 3rem;
+}
+
+.sectionEyebrow {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-fresh);
+  margin: 0 0 0.75rem;
+}
+
+.sectionTitle {
+  font-size: clamp(1.5rem, 3.5vw, 2rem);
+  font-weight: 700;
+  color: var(--color-ink, #1a2b3c);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  margin: 0 0 0.75rem;
+  text-wrap: balance;
+}
+
+.sectionLead {
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--color-ink-muted, #3d5a73);
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+}
+
+/* ===== Glassmorphism Enhancement ===== */
+.card {
+  background: rgba(15, 23, 42, 0.62);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  padding: 2rem 1.75rem;
+  border-radius: var(--radius-card, 20px);
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  text-align: center;
+  box-shadow: 
+    0 8px 28px rgba(2, 6, 23, 0.42),
+    inset 0 1px 0 rgba(148, 163, 184, 0.12);
+  -webkit-transition: 
+    -webkit-transform 0.3s ease, 
+    box-shadow 0.3s ease,
+    -webkit-backdrop-filter 0.3s ease,
+    border-color 0.3s ease;
+  transition: 
+    transform 0.3s ease, 
+    box-shadow 0.3s ease,
+    backdrop-filter 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.card:hover {
+  -webkit-transform: translateY(-4px);
+  transform: translateY(-4px);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18), 0 0 26px rgba(23, 185, 255, 0.24);
+  border-color: rgba(23, 185, 255, 0.5);
+}
+
+/* ===== Fallback for unsupported browsers ===== */
+@supports not ((-webkit-backdrop-filter: blur()) or (backdrop-filter: blur())) {
+  .card {
+    background: rgba(15, 23, 42, 0.9);
+  }
+}
+
+.icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+  color: var(--color-fresh);
+}
+
+.description {
+  font-size: 0.9875rem;
+  line-height: 1.65;
+  color: var(--color-ink-muted, #3d5a73);
+  margin: 0;
+}
+
+.card:hover {
+  border-color: rgba(0, 209, 178, 0.58);
+  box-shadow: 0 12px 40px rgba(2, 6, 23, 0.55), 0 0 24px rgba(0, 209, 178, 0.22);
+}
+
+/* Desktop: 3 columns */
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  .featureSection {
+    padding: 5rem 2rem;
+  }
+}

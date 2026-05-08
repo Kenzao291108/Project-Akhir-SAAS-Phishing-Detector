@@ -1,0 +1,127 @@
+/* Cyber Trust palette accents for hero layer */
+.hero {
+  padding: 2.75rem 1.5rem 2.25rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 100% 120% at 50% -20%, rgba(255, 255, 255, 0.06) 0%, transparent 55%),
+    radial-gradient(circle at 15% 40%, rgba(0, 209, 178, 0.26) 0%, transparent 42%),
+    radial-gradient(circle at 88% 65%, rgba(124, 131, 253, 0.24) 0%, transparent 38%),
+    linear-gradient(135deg, #0f172a 0%, #111b34 50%, #0b1228 100%);
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 0%, rgba(2, 6, 23, 0.25) 100%);
+  pointer-events: none;
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.title {
+  font-size: clamp(1.75rem, 4.5vw, 2.75rem);
+  font-weight: 700;
+  color: var(--color-ink, #1a2b3c);
+  margin: 0 0 1.25rem 0;
+  line-height: 1.18;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.subtitle {
+  font-size: clamp(1rem, 2.2vw, 1.2rem);
+  color: #c9d9ea;
+  margin: 0 0 2.25rem 0;
+  line-height: 1.65;
+  max-width: 34rem;
+  margin-left: auto;
+  margin-right: auto;
+  text-wrap: pretty;
+}
+
+
+.ctaButton {
+  background: linear-gradient(160deg, #00d1b2 0%, #17b9ff 55%, #7c83fd 100%);
+  color: white;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 1rem 2.75rem;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  -webkit-transition: box-shadow 0.25s ease, transform 0.2s ease, filter 0.2s ease;
+  transition: box-shadow 0.25s ease, transform 0.2s ease, filter 0.2s ease;
+  box-shadow:
+    0 8px 24px rgba(23, 185, 255, 0.32),
+    0 1px 0 rgba(255, 255, 255, 0.18) inset;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.ctaButton:hover {
+  -webkit-transform: translateY(-2px);
+  transform: translateY(-2px);
+  box-shadow:
+    0 10px 28px rgba(23, 185, 255, 0.4),
+    0 1px 0 rgba(255, 255, 255, 0.2) inset;
+}
+
+.ctaButton:active {
+  -webkit-transform: translateY(0);
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(23, 185, 255, 0.24);
+}
+
+.ctaButton:focus {
+  outline: 3px solid rgba(23, 185, 255, 0.55);
+  outline-offset: 3px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .hero {
+    padding: 2.2rem 1.25rem 1.8rem;
+  }
+
+  .title {
+    font-size: 2rem;
+  }
+
+  .subtitle {
+    font-size: 1rem;
+  }
+
+  .ctaButton {
+    font-size: 1rem;
+    padding: 0.875rem 2rem;
+  }
+}
+
+
+@media (max-width: 480px) {
+  .hero {
+    padding: 1.8rem 1rem 1.4rem;
+  }
+
+  .title {
+    font-size: 1.75rem;
+  }
+
+  .subtitle {
+    font-size: 0.9375rem;
+  }
+
+  .ctaButton {
+    width: 100%;
+    max-width: 300px;
+  }
+}

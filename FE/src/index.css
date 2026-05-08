@@ -1,0 +1,70 @@
+/* Global styles and CSS custom properties */
+
+:root {
+  /* Color Palette */
+  --color-fresh: #00D1B2;      /* Primary / Legitimate indicator */
+  --color-vermillion: #FF4D6D; /* Accent / CTA / Phishing indicator */
+  --color-clean: #acadae;
+  --color-ink: #E2E8F0;
+  --color-ink-muted: #94A3B8;
+  --color-surface: #111B34;
+  --color-surface-elevated: rgba(17, 27, 52, 0.72);
+  
+  /* Glassmorphism Properties */
+  --glass-blur: 12px;
+  --glass-blur-medium: 10px;
+  
+  /* Glassmorphism Backgrounds */
+  --glass-bg-white: rgba(15, 23, 42, 0.62);
+  --glass-bg-white-light: rgba(30, 41, 59, 0.52);
+  --glass-bg-white-heavy: rgba(15, 23, 42, 0.72);
+  
+  /* Glassmorphism Borders */
+  --glass-border: rgba(148, 163, 184, 0.28);
+  --glass-border-light: rgba(148, 163, 184, 0.22);
+  
+  /* Shadow Layers */
+  --shadow-glass: 0 8px 32px rgba(0, 0, 0, 0.1), 0 2px 8px rgba(0, 0, 0, 0.05);
+  --shadow-glass-card: 0 8px 32px rgba(0, 0, 0, 0.12), 0 4px 16px rgba(0, 0, 0, 0.08);
+  
+  /* Border Radius Values */
+  --radius-card: 20px;
+  --radius-card-small: 18px;
+  --radius-input: 12px;
+  
+  /* Typography */
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, Segoe UI, sans-serif;
+  line-height: 1.55;
+  font-weight: 400;
+  
+  /* Base colors */
+  color: var(--color-ink);
+  background-color: var(--color-clean);
+  
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  color: var(--color-ink);
+  background-color: var(--color-clean);
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}

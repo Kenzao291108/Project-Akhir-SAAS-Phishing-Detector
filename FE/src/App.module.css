@@ -1,0 +1,496 @@
+/* App.module.css - Main application layout with responsive design */
+
+.app {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(165deg, #0b1228 0%, #0f172a 45%, #111b34 100%);
+}
+
+.main {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  width: 100%;
+}
+
+.inputSection {
+  padding: 2rem 1rem 1.25rem;
+  min-height: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #0f172a 0%, #111b34 55%, #0f172a 100%);
+  border-top: 1px solid rgba(0, 209, 178, 0.22);
+  box-shadow: inset 0 1px 0 rgba(148, 163, 184, 0.18);
+}
+
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.viewTabs {
+  display: inline-flex;
+  gap: 0.4rem;
+  padding: 0.35rem;
+  margin-bottom: 1rem;
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  background: var(--color-surface-elevated, rgba(255, 255, 255, 0.78));
+}
+
+.tabButton {
+  border: none;
+  background: transparent;
+  color: var(--color-ink-muted);
+  border-radius: 999px;
+  padding: 0.5rem 0.95rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tabButtonActive {
+  color: #ffffff;
+  background: linear-gradient(165deg, #00d1b2 0%, #17b9ff 55%, #7c83fd 100%);
+}
+
+.historySection {
+  margin-top: 1rem;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-card-small);
+  background: var(--color-surface-elevated, rgba(255, 255, 255, 0.78));
+  padding: 0.9rem;
+}
+
+.historyHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.65rem;
+}
+
+.historyTitle {
+  margin: 0;
+  font-size: 0.98rem;
+  color: var(--color-ink);
+}
+
+.clearHistoryButton {
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  background: transparent;
+  color: var(--color-ink-muted);
+  border-radius: 999px;
+  padding: 0.35rem 0.7rem;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.clearHistoryButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.historyList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.emptyHistory {
+  margin: 0.5rem 0 0;
+  color: #64748b;
+  font-size: 0.9rem;
+  border: 1px dashed rgba(148, 163, 184, 0.45);
+  border-radius: 14px;
+  padding: 1.5rem 1rem;
+  text-align: center;
+}
+
+.emptyIllustration {
+  font-size: 3.2rem;
+  margin-bottom: 0.4rem;
+  opacity: 0.8;
+}
+
+.emptySubtext {
+  margin: 0.35rem 0 0;
+  font-size: 0.85rem;
+}
+
+.historyItem {
+  border: 1px solid var(--glass-border-light);
+  border-radius: 12px;
+  padding: 0.65rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.historyItemMeta {
+  min-width: 0;
+}
+
+.historyUrl {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--color-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 380px;
+}
+
+.historyTime {
+  font-size: 0.75rem;
+  color: var(--color-ink-muted);
+}
+
+.historyActions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.resultLegitimate,
+.resultSuspicious,
+.resultPhishing {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+}
+
+.resultLegitimate {
+  color: rgb(226, 239, 235);
+  background: rgba(0, 209, 178, 0.2);
+}
+
+.resultPhishing {
+  color: rgb(226, 239, 235);
+  background: rgba(255, 77, 109, 0.18);
+}
+
+.resultSuspicious {
+  color: rgb(226, 239, 235);
+  background: rgba(245, 158, 11, 0.24);
+}
+
+.useAgainButton {
+  border: none;
+  background: linear-gradient(165deg, #2C98A0 0%, #3882A3 55%, #4CC8A3 100%);
+  color: #fff;
+  border-radius: 999px;
+  padding: 0.4rem 0.75rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.howItWorks {
+  padding: 80px 1rem 2rem;
+}
+
+.sectionTitle {
+  margin: 0 0 1rem;
+  text-align: center;
+  color: var(--color-ink);
+}
+
+.steps {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.stepCard {
+  position: relative;
+  min-width: 190px;
+  border-radius: 16px;
+  border: 1px solid var(--glass-border);
+  background: var(--color-surface-elevated);
+  padding: 1rem;
+  text-align: center;
+}
+
+.stepNumber {
+  position: absolute;
+  top: -12px;
+  left: -12px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  color: #ffffff;
+  background: linear-gradient(160deg, #00d1b2 0%, #17b9ff 100%);
+  box-shadow: 0 8px 18px rgba(23, 185, 255, 0.28);
+}
+
+.stepCard h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.stepIcon {
+  display: inline-block;
+  font-size: 1.6rem;
+  margin-bottom: 0.35rem;
+}
+
+.stepIconCyan {
+  color: var(--color-fresh);
+}
+
+.stepArrow {
+  color: var(--color-fresh);
+  font-size: 1.4rem;
+}
+
+.statistics {
+  padding: 1.4rem 1rem 2rem;
+}
+
+.statistics .container {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.statisticsHeader {
+  grid-column: 1 / -1;
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.statisticsSubtitle {
+  margin: 0.35rem 0 0;
+  color: var(--color-ink-muted);
+}
+
+.statCard {
+  border-radius: 16px;
+  border: 1px solid var(--glass-border);
+  background: var(--color-surface-elevated);
+  text-align: center;
+  padding: 1rem;
+}
+
+.statValue {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-fresh);
+}
+
+.statLabel {
+  margin: 0.35rem 0 0;
+  color: var(--color-ink-muted);
+}
+
+.footer {
+  border-top: 1px solid var(--glass-border);
+  padding: 2.25rem 1rem;
+  background: linear-gradient(180deg, transparent 0%, rgba(15, 23, 42, 0.05) 100%);
+}
+
+.footerBrand {
+  margin-bottom: 0.8rem;
+}
+
+.footerLogo {
+  margin: 0 0 0.35rem;
+  color: var(--color-ink);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.footerDescription {
+  margin: 0;
+  max-width: 42rem;
+  color: var(--color-ink-muted);
+}
+
+.footerLinks {
+  display: flex;
+  gap: 1rem;
+  margin: 1rem 0 0.5rem;
+}
+
+.footerLinks a {
+  color: var(--color-fresh);
+  text-decoration: none;
+}
+
+.footerCopyright {
+  margin: 0;
+  color: var(--color-ink-muted);
+  font-size: 0.85rem;
+}
+
+/* Responsive breakpoints */
+
+/* Mobile: 320px - 767px */
+@media (max-width: 767px) {
+  .inputSection {
+    padding: 1.4rem 1rem 1rem;
+  }
+  
+  .container {
+    padding: 0 0.75rem;
+  }
+
+  .historyItem {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .historyUrl {
+    max-width: 100%;
+  }
+
+  .statistics .container {
+    grid-template-columns: 1fr;
+  }
+
+  .stepArrow {
+    display: none;
+  }
+
+  .footerLinks {
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+}
+
+/* Tablet: 768px - 1023px */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .inputSection {
+    padding: 3.5rem 1.5rem;
+  }
+  
+  .container {
+    max-width: 700px;
+  }
+}
+
+/* Desktop: 1024px - 1919px */
+@media (min-width: 1024px) and (max-width: 1919px) {
+  .inputSection {
+    padding: 4rem 2rem;
+  }
+  
+  .container {
+    max-width: 800px;
+  }
+}
+
+/* Large Desktop: 1920px+ */
+@media (min-width: 1920px) {
+  .inputSection {
+    padding: 5rem 2rem;
+  }
+  
+  .container {
+    max-width: 900px;
+  }
+}
+
+
+/* ── Download CSV button & header actions ── */
+
+.historyHeaderActions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.downloadCSVButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border: 1px solid rgba(0, 209, 178, 0.5);
+  background: rgba(0, 209, 178, 0.1);
+  color: #00d1b2;
+  border-radius: 999px;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+  white-space: nowrap;
+}
+
+.downloadCSVButton:hover:not(:disabled) {
+  background: rgba(0, 209, 178, 0.2);
+  transform: translateY(-1px);
+}
+
+.downloadCSVButton:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.downloadCSVButton:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.downloadCSVButton:focus {
+  outline: 2px solid rgba(0, 209, 178, 0.6);
+  outline-offset: 2px;
+}
+
+/* ── Delete item button & history count ── */
+
+.historyCount {
+  margin: 0 0 0.5rem 0;
+  font-size: 0.78rem;
+  color: var(--color-ink-muted);
+}
+
+.deleteItemButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  background: rgba(239, 68, 68, 0.08);
+  color: #ef4444;
+  border-radius: 50%;
+  font-size: 0.7rem;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+  line-height: 1;
+}
+
+.deleteItemButton:hover {
+  background: rgba(239, 68, 68, 0.2);
+  transform: scale(1.1);
+}
+
+.deleteItemButton:active {
+  transform: scale(0.95);
+}
+
+.deleteItemButton:focus {
+  outline: 2px solid rgba(239, 68, 68, 0.5);
+  outline-offset: 2px;
+}
